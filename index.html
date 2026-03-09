@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGEC113 — Environmental Management | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --orange: #f97316;
+    --orange-dark: #ea580c;
+    --gold: #f59e0b;
+    --red: #dc2626;
+    --green: #16a34a;
+    --blue: #2563eb;
+    --bg1: #0f172a;
+    --bg2: #1e293b;
+    --card: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.12);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 40%, #1e3a5f 100%);
+    min-height: 100vh;
+    color: var(--text);
+    position: relative;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Kente Border Animation */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg,
+      #f97316 0px, #f97316 20px,
+      #0d9488 20px, #0d9488 40px,
+      #fbbf24 40px, #fbbf24 60px,
+      #dc2626 60px, #dc2626 80px,
+      #16a34a 80px, #16a34a 100px,
+      #2563eb 100px, #2563eb 120px
+    );
+    animation: kente-slide 3s linear infinite;
+    z-index: 9999;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg,
+      #2563eb 0px, #2563eb 20px,
+      #16a34a 20px, #16a34a 40px,
+      #dc2626 40px, #dc2626 60px,
+      #fbbf24 60px, #fbbf24 80px,
+      #0d9488 80px, #0d9488 100px,
+      #f97316 100px, #f97316 120px
+    );
+    animation: kente-slide 3s linear infinite reverse;
+    z-index: 9999;
+  }
+  @keyframes kente-slide {
+    0% { background-position: 0 0; }
+    100% { background-position: 120px 0; }
+  }
+
+  /* Anti-screenshot overlay */
+  .screenshot-guard {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 8888;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.012) 40px,
+      rgba(255,255,255,0.012) 80px
+    );
+  }
+
+  /* Watermark */
+  .watermark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', serif;
+    color: rgba(255,255,255,0.035);
+    pointer-events: none;
+    z-index: 8887;
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+    letter-spacing: 4px;
+  }
+
+  /* Screens */
+  .screen { display: none; min-height: 100vh; padding: 20px; }
+  .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+  /* Logo */
+  .logo-container { text-align: center; margin-bottom: 24px; }
+  .logo-svg { width: 90px; height: 90px; filter: drop-shadow(0 4px 20px rgba(13,148,136,0.5)); }
+  .logo-wordmark { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; }
+  .logo-wordmark span:first-child { color: var(--teal); }
+  .logo-wordmark span:last-child { color: var(--orange); }
+  .logo-sub { font-size: 0.7rem; letter-spacing: 4px; color: var(--muted); text-transform: uppercase; }
+
+  /* Card */
+  .card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  }
+
+  h1.card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, var(--teal), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .card-subtitle { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 28px; }
+
+  /* Form */
+  .form-group { margin-bottom: 18px; }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
+  input, select {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input:focus, select:focus { border-color: var(--teal); background: rgba(13,148,136,0.1); }
+  select option { background: #1e293b; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: white; width: 100%; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(13,148,136,0.4); }
+  .btn-orange { background: linear-gradient(135deg, var(--orange), var(--orange-dark)); color: white; }
+  .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(249,115,22,0.4); }
+  .btn-blue { background: linear-gradient(135deg, var(--blue), #1d4ed8); color: white; }
+  .btn-red { background: linear-gradient(135deg, var(--red), #b91c1c); color: white; }
+  .btn-ghost { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+  /* Token display */
+  .token-box {
+    background: rgba(13,148,136,0.15);
+    border: 1px solid var(--teal);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .token-label { font-size: 0.75rem; color: var(--teal); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+  .token-value { font-family: monospace; font-size: 1.2rem; font-weight: 700; letter-spacing: 3px; color: var(--gold); word-break: break-all; }
+
+  /* Exam Header */
+  #exam-header {
+    position: fixed;
+    top: 8px; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background: rgba(15,23,42,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    z-index: 1000;
+    display: none;
+  }
+  #exam-header.show { display: flex; }
+  .timer-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 70px;
+    text-align: center;
+  }
+  .timer-display.warn { color: var(--orange); animation: pulse 1s infinite; }
+  .timer-display.danger { color: var(--red); animation: pulse 0.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  .progress-bar-wrap { flex: 1; margin: 0 20px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: 99px; transition: width 0.4s; }
+
+  /* Question Card */
+  #exam-screen { padding-top: 100px; padding-bottom: 80px; }
+  .question-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 36px;
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .q-number { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 2px; color: var(--teal); font-weight: 700; }
+  .q-flag { font-size: 0.75rem; padding: 4px 10px; border-radius: 99px; }
+  .q-flag.flagged { background: rgba(249,115,22,0.2); color: var(--orange); }
+  .question-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; line-height: 1.65; margin-bottom: 28px; color: var(--text); }
+
+  .options-grid { display: flex; flex-direction: column; gap: 12px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .option-btn:hover { border-color: var(--teal); background: rgba(13,148,136,0.1); }
+  .option-btn.selected { border-color: var(--teal); background: rgba(13,148,136,0.2); }
+  .option-btn .opt-letter {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  .option-btn.selected .opt-letter { background: var(--teal); color: white; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; }
+
+  /* Violation alert */
+  #violation-overlay {
+    position: fixed; inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    animation: strobe 0.15s infinite;
+  }
+  @keyframes strobe {
+    0%,49%{background:rgba(220,38,38,0.92);}
+    50%,100%{background:rgba(0,0,0,0.95);}
+  }
+  #violation-overlay .v-inner { text-align: center; padding: 40px; }
+  #violation-overlay h2 { font-family:'Playfair Display',serif; font-size:2.5rem; color:white; margin-bottom:16px; }
+  #violation-overlay p { font-size:1.1rem; color:rgba(255,255,255,0.85); margin-bottom:24px; }
+
+  /* Inactivity overlay */
+  #inactivity-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.88);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+  }
+  #inactivity-overlay h3 { font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:12px; color:var(--gold); }
+  #inactivity-count { font-size:4rem; font-weight:900; color:var(--red); margin:16px 0; }
+
+  /* Results */
+  .result-card { max-width: 760px; }
+  .grade-badge {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    display: flex; flex-direction:column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    box-shadow: 0 0 40px currentColor;
+  }
+  .grade-A { background: rgba(22,163,74,0.2); color: var(--green); border: 3px solid var(--green); }
+  .grade-B { background: rgba(37,99,235,0.2); color: var(--blue); border: 3px solid var(--blue); }
+  .grade-C { background: rgba(245,158,11,0.2); color: var(--gold); border: 3px solid var(--gold); }
+  .grade-D { background: rgba(249,115,22,0.2); color: var(--orange); border: 3px solid var(--orange); }
+  .grade-F { background: rgba(220,38,38,0.2); color: var(--red); border: 3px solid var(--red); }
+  .grade-badge .grade-score { font-size:0.9rem; font-weight:400; margin-top:2px; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 20px 0; }
+  .stat-box { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+  .stat-val { font-size: 1.5rem; font-weight: 700; font-family:'Playfair Display',serif; }
+  .stat-lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  .quote-box {
+    background: rgba(13,148,136,0.1);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+  .quote-box strong { color: var(--teal); font-style: normal; }
+
+  .answer-breakdown { margin-top: 24px; }
+  .answer-item {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .answer-item.correct { background: rgba(22,163,74,0.12); border: 1px solid rgba(22,163,74,0.3); }
+  .answer-item.wrong { background: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.25); }
+  .answer-item .q-num { font-weight: 700; color: var(--muted); font-size: 0.78rem; }
+
+  .action-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; justify-content: center; }
+
+  /* Midpoint popup */
+  #midpoint-popup {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9990;
+  }
+  .midpoint-card {
+    background: linear-gradient(135deg, #134e4a, #1e3a5f);
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 460px;
+    text-align: center;
+    animation: pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes pop-in { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+  .midpoint-card .flag { font-size: 3rem; margin-bottom: 12px; }
+  .midpoint-card h3 { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); margin-bottom:12px; }
+  .midpoint-card p { color:var(--muted); line-height:1.7; margin-bottom:20px; }
+
+  /* Locked screen */
+  .locked-icon { font-size: 4rem; text-align: center; margin-bottom: 16px; }
+
+  /* Password gate */
+  #password-gate {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99990;
+  }
+  #password-gate .pw-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+  }
+  #password-gate h2 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:8px; color:var(--gold); }
+  #password-gate p { color:var(--muted); font-size:0.88rem; margin-bottom:20px; }
+
+  /* Token input screen */
+  .token-input-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    margin-top: auto;
+  }
+
+  .divider { height: 1px; background: rgba(255,255,255,0.1); margin: 20px 0; }
+  .text-center { text-align: center; }
+  .mt-12 { margin-top: 12px; }
+  .mt-20 { margin-top: 20px; }
+  .text-sm { font-size: 0.85rem; }
+  .text-muted { color: var(--muted); }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white !important; color: black !important; }
+    .card, .result-card { background: white !important; border: 1px solid #ccc !important; color: black !important; }
+    .answer-item.correct { background: #d1fae5 !important; }
+    .answer-item.wrong { background: #fee2e2 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Screenshot guard -->
+<div class="screenshot-guard"></div>
+<div class="watermark" id="watermark-text">UPSA EXAM</div>
+
+<!-- Password Gate -->
+<div id="password-gate">
+  <div class="pw-card">
+    <div class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="54" r="38" fill="#0d9488" opacity="0.9"/>
+        <ellipse cx="50" cy="54" rx="22" ry="38" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <line x1="12" y1="54" x2="88" y2="54" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <rect x="30" y="14" width="40" height="26" rx="4" fill="#1e293b"/>
+        <rect x="28" y="12" width="44" height="8" rx="3" fill="#f97316"/>
+        <line x1="50" y1="12" x2="50" y2="8" stroke="#f97316" stroke-width="2.5"/>
+        <circle cx="50" cy="7" r="3" fill="#f97316"/>
+        <circle cx="68" cy="78" r="16" fill="#f97316"/>
+        <text x="68" y="83" text-anchor="middle" fill="white" font-size="16" font-weight="bold">✓</text>
+      </svg>
+      <div class="logo-wordmark"><span>HangOut</span><span>Publications</span></div>
+      <div class="logo-sub">Examination Hub</div>
+    </div>
+    <h2>🔐 Exam Portal Access</h2>
+    <p>Enter the administrator password to access this examination system.</p>
+    <div class="form-group">
+      <input type="password" id="pw-input" placeholder="Enter password..." autocomplete="off">
+    </div>
+    <button class="btn btn-primary" onclick="checkPassword()">Unlock Portal</button>
+    <p id="pw-error" style="color:var(--red);margin-top:10px;font-size:0.85rem;display:none;">❌ Incorrect password. Try again.</p>
+  </div>
+</div>
+
+<!-- Violation Overlay -->
+<div id="violation-overlay">
+  <div class="v-inner">
+    <div style="font-size:4rem">🚨</div>
+    <h2>SECURITY VIOLATION!</h2>
+    <p id="violation-msg">Tab switching detected. Return immediately.</p>
+    <p id="violation-count-display" style="font-size:1.3rem;color:var(--gold);margin-bottom:20px;"></p>
+    <button class="btn btn-ghost" onclick="dismissViolation()" style="min-width:200px">I Understand — Return to Exam</button>
+  </div>
+</div>
+
+<!-- Inactivity Overlay -->
+<div id="inactivity-overlay">
+  <h3>⏳ Are you still there?</h3>
+  <p style="color:var(--muted)">Auto-submitting in:</p>
+  <div id="inactivity-count">30</div>
+  <button class="btn btn-primary" onclick="resetInactivity()" style="max-width:200px">I'm Here!</button>
+</div>
+
+<!-- Midpoint Popup -->
+<div id="midpoint-popup">
+  <div class="midpoint-card">
+    <div class="flag">🇬🇭</div>
+    <h3>Halfway There, Champion!</h3>
+    <p>"Onipa na ɔkyerɛ onipa kwan" — It is a person who shows another person the way. You are doing great! Like the Adinkra "Dwennimmen" — the ram's horns symbolize strength and humility. Stay strong, stay focused, and finish well!</p>
+    <p style="color:var(--gold);font-weight:600">Ayekoo! Keep going — you've got this! 💪</p>
+    <button class="btn btn-orange" onclick="document.getElementById('midpoint-popup').style.display='none'">Continue Exam →</button>
+  </div>
+</div>
+
+<!-- Exam Header -->
+<div id="exam-header">
+  <div>
+    <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Timer</div>
+    <div class="timer-display" id="timer-display">50:00</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Question</div>
+    <div style="font-weight:700;color:var(--text)" id="q-counter">1 / 50</div>
+  </div>
+</div>
+
+<!-- SCREEN 1: Registration -->
+<div class="screen active" id="screen-register">
+  <div class="logo-container">
+    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="54" r="38" fill="#0d9488" opacity="0.9"/>
+      <ellipse cx="50" cy="54" rx="22" ry="38" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <line x1="12" y1="54" x2="88" y2="54" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+      <rect x="30" y="14" width="40" height="26" rx="4" fill="#1e293b"/>
+      <rect x="28" y="12" width="44" height="8" rx="3" fill="#f97316"/>
+      <line x1="50" y1="12" x2="50" y2="8" stroke="#f97316" stroke-width="2.5"/>
+      <circle cx="50" cy="7" r="3" fill="#f97316"/>
+      <circle cx="68" cy="78" r="16" fill="#f97316"/>
+      <text x="68" y="83" text-anchor="middle" fill="white" font-size="16" font-weight="bold">✓</text>
+    </svg>
+    <div class="logo-wordmark"><span>HangOut</span><span> Publications</span></div>
+    <div class="logo-sub">Examination Hub · UPSA</div>
+  </div>
+
+  <div class="card">
+    <h1 class="card-title">BGEC113 Examination</h1>
+    <div class="card-subtitle">Environmental Management · Week 5<br>50 Questions · 50 Minutes</div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="reg-name" placeholder="e.g. Kwame Asante Boateng" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Student ID</label>
+      <input type="text" id="reg-id" placeholder="e.g. BS/BSC/21/0001" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Programme</label>
+      <select id="reg-programme">
+        <option value="">— Select Your Programme —</option>
+        <optgroup label="Business & Management">
+          <option>BSc Business Administration</option>
+          <option>BSc Accounting</option>
+          <option>BSc Banking & Finance</option>
+          <option>BSc Marketing</option>
+          <option>BSc Human Resource Management</option>
+          <option>BSc Procurement & Supply Chain Management</option>
+          <option>BSc Public Administration</option>
+          <option>BSc Entrepreneurship</option>
+          <option>BSc Real Estate Management</option>
+          <option>BSc Insurance</option>
+        </optgroup>
+        <optgroup label="Law">
+          <option>LLB Law</option>
+          <option>BSc Law & Business</option>
+        </optgroup>
+        <optgroup label="ICT & Computing">
+          <option>BSc Information Technology</option>
+          <option>BSc Computer Science</option>
+          <option>BSc Management Information Systems</option>
+        </optgroup>
+        <optgroup label="Communication & Humanities">
+          <option>BA Communication Studies</option>
+          <option>BA Governance & Leadership</option>
+          <option>BA Journalism & Media Studies</option>
+        </optgroup>
+        <optgroup label="Diploma Programmes">
+          <option>Diploma in Business Administration</option>
+          <option>Diploma in Accounting</option>
+          <option>Diploma in ICT</option>
+          <option>Diploma in Marketing</option>
+          <option>Diploma in Logistics & Supply Chain</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" onclick="generateToken()">Generate My Exam Token →</button>
+
+    <div id="reg-error" style="color:var(--red);font-size:0.85rem;margin-top:10px;display:none;text-align:center"></div>
+  </div>
+
+  <footer>HangOut Publications · UPSA | WhatsApp: +233531548864 | cudjoemensah5@gmail.com</footer>
+</div>
+
+<!-- SCREEN 2: Token Display -->
+<div class="screen" id="screen-token">
+  <div class="card">
+    <h1 class="card-title">Your Exam Token</h1>
+    <div class="card-subtitle">Save this token. You'll need it to start your exam.</div>
+
+    <div class="token-box">
+      <div class="token-label">Unique Session Token</div>
+      <div class="token-value" id="token-display-val" style="cursor:text;user-select:all;-webkit-user-select:all;">---</div>
+      <button onclick="copyToken()" id="copy-token-btn" style="margin-top:12px;padding:8px 20px;background:rgba(13,148,136,0.25);border:1px solid var(--teal);border-radius:8px;color:var(--teal);font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;transition:all 0.2s;">📋 Copy Token</button>
+    </div>
+
+    <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:14px;font-size:0.83rem;color:var(--gold);margin-bottom:20px;">
+      ⚠️ This token is tied to your name, ID & device session. It cannot be shared or reused.
+    </div>
+
+    <div id="student-info-display" style="font-size:0.88rem;color:var(--muted);margin-bottom:20px;line-height:1.8;"></div>
+
+    <button class="btn btn-primary" onclick="goToTokenVerify()">Proceed to Exam →</button>
+  </div>
+  <footer>HangOut Publications · UPSA</footer>
+</div>
+
+<!-- SCREEN 3: Token Verify -->
+<div class="screen" id="screen-token-verify">
+  <div class="card">
+    <h1 class="card-title">Enter Your Token</h1>
+    <div class="card-subtitle">Enter the token generated in the previous step to begin your exam.</div>
+    <div class="form-group">
+      <label>Exam Token</label>
+      <input type="text" id="token-verify-input" placeholder="Enter your token here..." autocomplete="off" style="text-transform:uppercase;letter-spacing:3px;text-align:center;font-size:1.1rem;">
+    </div>
+    <button class="btn btn-primary" onclick="verifyToken()">Begin Examination →</button>
+    <div id="token-error" style="color:var(--red);font-size:0.85rem;margin-top:10px;display:none;text-align:center"></div>
+
+    <div class="divider"></div>
+    <p class="text-center text-sm text-muted">Exam: 50 Questions · 50 Minutes · 3 Attempts Maximum</p>
+  </div>
+  <footer>HangOut Publications · UPSA</footer>
+</div>
+
+<!-- SCREEN 4: EXAM -->
+<div class="screen" id="exam-screen" style="padding-top:90px;padding-bottom:40px;">
+  <div class="question-card" id="question-card">
+    <div class="q-meta">
+      <span class="q-number" id="q-num-label">Question 1 of 50</span>
+      <span class="q-flag" id="q-flag-label"></span>
+    </div>
+    <div class="question-text" id="question-text">Loading...</div>
+    <div class="options-grid" id="options-container"></div>
+    <div class="nav-row no-print">
+      <button class="btn btn-ghost" id="prev-btn" onclick="prevQuestion()" disabled>← Previous</button>
+      <span id="answered-count" style="color:var(--muted);font-size:0.85rem"></span>
+      <button class="btn btn-orange" id="next-btn" onclick="nextQuestion()">Next →</button>
+    </div>
+    <div style="margin-top:20px;text-align:center">
+      <button class="btn btn-red" onclick="confirmSubmit()" style="font-size:0.85rem;padding:10px 24px">Submit Exam</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 5: Locked -->
+<div class="screen" id="screen-locked">
+  <div class="card text-center">
+    <div class="locked-icon">🔒</div>
+    <h1 class="card-title">Exam Access Locked</h1>
+    <p class="text-muted mt-12">You have used all 3 permitted attempts for this examination. No further submissions are allowed.</p>
+    <div class="divider"></div>
+    <p class="text-sm text-muted">Contact your lecturer or HangOut Publications for assistance.</p>
+    <div class="mt-20">
+      <p class="text-sm text-muted">📧 cudjoemensah5@gmail.com</p>
+      <p class="text-sm text-muted">📱 +233531548864</p>
+    </div>
+  </div>
+  <footer>HangOut Publications · UPSA</footer>
+</div>
+
+<!-- SCREEN 6: Results -->
+<div class="screen" id="screen-results">
+  <div class="card result-card">
+    <div class="logo-container" style="margin-bottom:16px">
+      <div class="logo-wordmark"><span>HangOut</span><span> Publications</span></div>
+      <div class="logo-sub">Examination Results</div>
+    </div>
+
+    <div class="grade-badge" id="grade-badge">A<div class="grade-score" id="grade-score">50/50</div></div>
+
+    <h2 style="text-align:center;font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:4px" id="result-name">—</h2>
+    <p style="text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:16px" id="result-meta">—</p>
+
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val" id="res-score" style="color:var(--green)">—</div><div class="stat-lbl">Score</div></div>
+      <div class="stat-box"><div class="stat-val" id="res-percent" style="color:var(--teal)">—</div><div class="stat-lbl">Percentage</div></div>
+      <div class="stat-box"><div class="stat-val" id="res-time" style="color:var(--gold)">—</div><div class="stat-lbl">Time Used</div></div>
+    </div>
+
+    <div class="quote-box" id="quote-box">—</div>
+
+    <div class="action-row no-print">
+      <button class="btn btn-blue" onclick="printResults()">🖨️ Print Results</button>
+      <button class="btn btn-red" id="gmail-btn" onclick="sendGmail()">✉️ Send via Gmail</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="answer-breakdown">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:14px">Answer Breakdown</h3>
+      <div id="breakdown-container"></div>
+    </div>
+  </div>
+  <footer>HangOut Publications · UPSA | cudjoemensah5@gmail.com | +233531548864</footer>
+</div>
+
+<script>
+// ============================================================
+// QUESTIONS DATABASE (50 MCQs from Week 5 Slides)
+// ============================================================
+const QUESTION_BANK = [
+  {
+    q: "What does CPR stand for in the context of environmental management?",
+    opts: ["Carbon Property Rights", "Common Property Resource", "Collective Public Reserve", "Conservation Policy Regulation"],
+    ans: 1
+  },
+  {
+    q: "Proper management of Common Property Resources (CPR) is crucial to:",
+    opts: ["Maximize individual profit from resources", "Balance individual needs with collective welfare and ensure long-term resource availability", "Transfer all resources to private ownership", "Eliminate government involvement in resource use"],
+    ans: 1
+  },
+  {
+    q: "How many schools of thought are identified for managing Common Property Resources?",
+    opts: ["Two", "Four", "Three", "Five"],
+    ans: 2
+  },
+  {
+    q: "Which of the following is NOT one of the three schools of thought for managing CPRs?",
+    opts: ["Privatization", "Community-based Management", "Nationalization", "Government Regulation"],
+    ans: 2
+  },
+  {
+    q: "Privatization of CPRs involves:",
+    opts: ["Communities collectively managing shared resources", "Assigning ownership or property rights to individuals, groups, or organizations to incentivize sustainable use", "Government setting limits on resource extraction", "Banning all private use of natural resources"],
+    ans: 1
+  },
+  {
+    q: "Which feature of private property means that all entitlements are completely specified in the name of the owner?",
+    opts: ["Exclusivity", "Enforceability", "Transferability", "Universality"],
+    ans: 3
+  },
+  {
+    q: "Exclusivity as a feature of private property means:",
+    opts: ["Only the government can use the resource", "The property right can be passed to heirs", "All benefits and costs of owning and using the resource go to the owner", "The owner cannot sell the resource"],
+    ans: 2
+  },
+  {
+    q: "Transferability in private property rights refers to:",
+    opts: ["The right to prevent others from using the resource", "All costs accruing to the owner directly", "The right to the property being transferred from one owner to another in voluntary exchange", "Government enforcing ownership claims"],
+    ans: 2
+  },
+  {
+    q: "Enforceability as a private property feature means:",
+    opts: ["Owners can use resources in any way they wish", "The property right should be secured from involuntary seizure", "Resources can be freely shared among community members", "Government must approve all resource use decisions"],
+    ans: 1
+  },
+  {
+    q: "The key benefit of privatization is that the private owner has a powerful incentive to use resources efficiently because:",
+    opts: ["The government will penalize inefficient use", "A decline in the value of the resource represents a personal loss", "Community members will monitor the owner's behavior", "The courts require efficient use by law"],
+    ans: 1
+  },
+  {
+    q: "Privatization motivates private owners to do all of the following EXCEPT:",
+    opts: ["Maintain and conserve the resource", "Prevent waste", "Invest in improvement", "Freely distribute the resource to the public"],
+    ans: 3
+  },
+  {
+    q: "One major disadvantage of privatization is:",
+    opts: ["It always leads to government corruption", "It may exclude the poor and marginalized groups from resource access", "It prevents any economic activity on the resource", "It only works in developing countries"],
+    ans: 1
+  },
+  {
+    q: "Over-exploitation under privatization is especially likely when:",
+    opts: ["Resources are very abundant", "There is strong government oversight", "There are poor regulatory enforcement systems", "Communities are involved in monitoring"],
+    ans: 2
+  },
+  {
+    q: "Erosion of Traditional and cultural values is a disadvantage of privatization because:",
+    opts: ["Private owners always follow traditional laws", "Traditional knowledge may be ignored by private owners of resources", "Communities gain more control under privatization", "Cultural practices increase resource value"],
+    ans: 1
+  },
+  {
+    q: "Community-based Management (CRM) of CPRs involves:",
+    opts: ["Corporations acquiring community land for sustainable use", "Local communities taking collective responsibility for resource management based on traditional knowledge and locally agreed-upon rules", "Government agencies appointing community leaders to manage resources", "Individuals bidding for resource-use licenses from the state"],
+    ans: 1
+  },
+  {
+    q: "A key feature of CRM is that community members have a strong interest in sustaining resources because:",
+    opts: ["They are legally required to conserve them", "They anticipate that their own survival and that of their children and grandchildren depend on the resource", "Government subsidizes their conservation activities", "Private companies pay them to conserve"],
+    ans: 1
+  },
+  {
+    q: "Under CRM, management strategies are described as:",
+    opts: ["Imposed from national government agencies", "Devised by foreign aid organizations", "Evolved over years and collectively enforced by those affected by the rules", "Set by market forces and prices"],
+    ans: 2
+  },
+  {
+    q: "Active monitoring of resources and their use in CRM is important because it:",
+    opts: ["Increases the price of resources", "Discourages anyone from cheating or taking too much", "Attracts foreign investors to the area", "Reduces the need for conflict resolution"],
+    ans: 1
+  },
+  {
+    q: "Under Government Regulation, which tool allows authorities to issue quotas for fishing or logging?",
+    opts: ["Product Charges", "Licenses and Permits", "Performance Bonds", "Tradable Permits"],
+    ans: 1
+  },
+  {
+    q: "The establishment of national parks and marine reserves is an example of which government regulatory tool?",
+    opts: ["Fines and Penalties", "Protected Areas", "Subsidies", "Closed Season"],
+    ans: 1
+  },
+  {
+    q: "Economic Instruments (EIs) are best described as:",
+    opts: ["Legal penalties imposed on polluters for breaking environmental laws", "Policy tools that achieve environmental objectives by influencing behavior through economic incentives or disincentives", "Physical barriers erected to prevent environmental damage", "International treaties signed between governments to reduce emissions"],
+    ans: 1
+  },
+  {
+    q: "Unlike laws and punishments, Economic Instruments influence behavior by:",
+    opts: ["Sending violators to court", "Making environmentally harmful activities more costly and environmentally friendly actions more rewarding", "Creating new government agencies", "Banning harmful activities outright"],
+    ans: 1
+  },
+  {
+    q: "Subsidies in environmental management are:",
+    opts: ["Taxes imposed on polluting industries", "Financial support or incentives provided by governments for environmentally beneficial behavior, activities and projects", "Fines paid to the government for environmental damage", "Loans given to poor communities to buy resources"],
+    ans: 1
+  },
+  {
+    q: "Which of the following is an example of an environmental subsidy?",
+    opts: ["A levy on plastic bags", "Fines for illegal logging", "Subsidies for purchasing electric or hybrid vehicles", "Carbon trading permits"],
+    ans: 2
+  },
+  {
+    q: "A government subsidy for installing solar panels is intended to:",
+    opts: ["Generate tax revenue for the government", "Encourage individuals and organizations to adopt environmentally sustainable practices", "Penalize fossil fuel users", "Fund research into nuclear energy"],
+    ans: 1
+  },
+  {
+    q: "Tax credits in environmental management involve:",
+    opts: ["Taxing companies that pollute the environment", "Granting tax exemptions or reductions for environmentally good behavior or practices", "Requiring companies to pay for pollution permits", "Imposing fines on companies that fail to meet environmental standards"],
+    ans: 1
+  },
+  {
+    q: "A levy as an economic instrument is:",
+    opts: ["A tax exemption for green businesses", "A subsidy for renewable energy", "A mandatory charge or tax imposed on specific goods, services, or activities that may lead to environmental destruction", "A government grant for conservation projects"],
+    ans: 2
+  },
+  {
+    q: "The United Kingdom's landfill levy introduced in the early 1990s was intended to:",
+    opts: ["Raise money to fund military operations", "Discourage waste producers from disposing of waste to landfills and encourage waste minimization, recycling, and reuse", "Penalize households for excessive energy consumption", "Subsidize the recycling industry"],
+    ans: 1
+  },
+  {
+    q: "Which of the following is a tax credit example in environmental management?",
+    opts: ["Levy on plastic bags", "Levy on waste disposal", "Tax credit for installing solar systems", "Emission charge per unit of pollution"],
+    ans: 2
+  },
+  {
+    q: "The Quota System (Cap-and-Trade) works by:",
+    opts: ["Banning all polluting activities outright", "Government setting a limit on pollution and issuing permits that can be bought and sold", "Communities managing resource quotas collectively", "Taxing all resource users equally"],
+    ans: 1
+  },
+  {
+    q: "Under the cap-and-trade system, firms that pollute less can:",
+    opts: ["Pay higher taxes to the government", "Sell their excess permits to other firms", "Receive a subsidy from the government", "Be exempted from all environmental regulations"],
+    ans: 1
+  },
+  {
+    q: "Firms that pollute more under the cap-and-trade system must:",
+    opts: ["Shut down immediately", "Pay performance bonds", "Buy more permits or reduce their emissions", "Receive additional government subsidies"],
+    ans: 2
+  },
+  {
+    q: "A well-known example of the Quota System in environmental management is:",
+    opts: ["The landfill levy in the United Kingdom", "Subsidies for organic farming", "Carbon emission trading schemes", "Product charges on fertilizers"],
+    ans: 2
+  },
+  {
+    q: "Pricing Mechanisms as economic instruments attempt to:",
+    opts: ["Eliminate all market transactions in environmental goods", "Place an economic value on environmental assets and charge polluters accordingly", "Subsidize the consumption of natural resources", "Privatize all public lands"],
+    ans: 1
+  },
+  {
+    q: "The use of pricing mechanisms is described as fraught with danger because:",
+    opts: ["Governments tend to set prices too low", "Many environmental assets are by necessity priceless or not tangible", "Private companies resist paying any environmental charges", "Only developed countries can afford them"],
+    ans: 1
+  },
+  {
+    q: "Effluent in environmental management refers to:",
+    opts: ["Gas waste discharged into the atmosphere", "Liquid waste discharged into rivers, lakes, seas, or drainage systems", "Solid waste deposited in landfills", "Noise pollution emitted by industrial machinery"],
+    ans: 1
+  },
+  {
+    q: "Effluent and emissions fees are designed to:",
+    opts: ["Reward companies for reducing pollution", "Charge organizations based on the amount of liquid or gas waste discharged into the environment", "Subsidize waste treatment technologies", "Replace all other forms of environmental regulation"],
+    ans: 1
+  },
+  {
+    q: "Under an effluent fee system, firms can:",
+    opts: ["Only pay the fees with no alternative", "Choose to pay the charges or reduce pollution by investing in cleaner technology", "Ignore the fees if they have government connections", "Transfer their pollution to neighboring countries legally"],
+    ans: 1
+  },
+  {
+    q: "Examples of effluent and emissions fees include:",
+    opts: ["Tax credits for green buildings", "Subsidies for electric cars", "Factories paying fees for discharging untreated liquid waste into rivers", "Performance bonds for mining operations"],
+    ans: 2
+  },
+  {
+    q: "Performance Bonds in environmental management require organizations to:",
+    opts: ["Publicly disclose all environmental violations", "Deposit an amount of money with the regulatory authority as a guarantee of environmental compliance", "Pay a fixed annual fee regardless of their pollution level", "Hire government inspectors to monitor their activities"],
+    ans: 1
+  },
+  {
+    q: "Under the Performance Bond system, the bond money is refunded when:",
+    opts: ["The organization reports a profit", "The regulatory authority is satisfied that compliance has been achieved", "The organization requests the refund after one year", "The organization switches to a different economic sector"],
+    ans: 1
+  },
+  {
+    q: "Product Charges are imposed on products that:",
+    opts: ["Are imported from foreign countries only", "Pollute the environment when manufactured, consumed, or disposed of", "Are sold at prices above the government-set maximum", "Are produced by companies with foreign ownership"],
+    ans: 1
+  },
+  {
+    q: "Examples of products subject to product charges include:",
+    opts: ["Electric vehicles and solar panels", "Fertilizers, pesticides, packaging, batteries, and bottles", "Organic food and reusable bags", "Public transport and renewable energy systems"],
+    ans: 1
+  },
+  {
+    q: "According to the Material Balance Model, the economic system depends on the environment by:",
+    opts: ["Using it only for waste disposal", "Taking raw materials and energy from the biotic and abiotic environment for production of goods and services", "Regulating how communities manage their resources", "Providing financial support to environmental agencies"],
+    ans: 1
+  },
+  {
+    q: "In the Material Balance Model, 'residuals' refer to:",
+    opts: ["Profits retained by firms after paying environmental taxes", "Waste products produced by production and consumption that eventually return to the environment", "Leftover subsidies not used by the private sector", "Resources remaining after privatization"],
+    ans: 1
+  },
+  {
+    q: "The Material Balance Model is based on the:",
+    opts: ["Second Law of Thermodynamics", "Law of Supply and Demand", "First Law of Thermodynamics (conservation of mass)", "Principle of Competitive Advantage"],
+    ans: 2
+  },
+  {
+    q: "In the Material Balance Model formula M = Rdp + Rdc, what does M represent?",
+    opts: ["Market price of resources", "Total money spent on environmental management", "Resource flow from nature (raw materials extracted)", "Mandatory environmental tax collected"],
+    ans: 2
+  },
+  {
+    q: "Recycling and reuse in the context of the Material Balance Model:",
+    opts: ["Permanently eliminate all waste from the economy", "Are sufficient to solve all environmental problems", "Can delay the disposal of waste but waste is eventually released back into the environment", "Reduce the need for any environmental regulation"],
+    ans: 2
+  },
+  {
+    q: "According to the lecture, the key aim of environmental policy should be to:",
+    opts: ["Maximize resource extraction to boost GDP", "Transfer all natural resources to private ownership", "Find ways to exploit sustainably from the environment and reduce residuals from the economy", "Eliminate all industrial production to protect nature"],
+    ans: 2
+  },
+  {
+    q: "Which of the following is identified as a major driving force of global environmental decline?",
+    opts: ["Decrease in global population", "Increase in population growth and global economic growth", "Shift from manufacturing to service economies", "Growth of environmental activism worldwide"],
+    ans: 1
+  },
+  {
+    q: "Growing inequality between the rich and the poor contributes to environmental decline because:",
+    opts: ["Only the poor cause environmental destruction", "Both the richest and the poorest are more likely than middle-income people to damage ecological health — the rich through overconsumption and the poor through subsistence-driven exploitation", "Wealthy nations always protect their environments", "Income inequality reduces economic growth globally"],
+    ans: 1
+  }
+];
+
+// ============================================================
+// APP STATE
+// ============================================================
+const ADMIN_PASS = "HangOut@Admin2024";
+const MAX_ATTEMPTS = 3;
+const EXAM_DURATION = 50 * 60; // 50 minutes in seconds
+const HALFWAY = 25;
+
+let student = { name: '', id: '', programme: '' };
+let sessionToken = '';
+let shuffledQuestions = [];
+let currentQ = 0;
+let answers = [];
+let questionTimes = [];
+let qStartTime = 0;
+let timerInterval = null;
+let inactivityTimer = null;
+let inactivityCountdown = null;
+let timeRemaining = EXAM_DURATION;
+let timeUsed = 0;
+let violations = 0;
+let sirenAudio = null;
+let midpointShown = false;
+let examStartTime = null;
+let questionFlags = [];
+
+// ============================================================
+// SECURITY: Disable Right-click, DevTools, Copy
+// ============================================================
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  const blocked = ['F12','F5'];
+  if (blocked.includes(e.key)) { e.preventDefault(); return; }
+  if (e.ctrlKey && ['u','U','s','S','i','I','c','C','a','A','p','P'].includes(e.key)) {
+    e.preventDefault();
+    return;
+  }
+});
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('paste', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+
+// Tab switch detection
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && isExamActive()) {
+    triggerViolation('Tab switching or screen minimizing detected!');
+  }
+  if (document.hidden && isExamActive()) {
+    document.body.style.filter = 'blur(10px)';
+  } else {
+    document.body.style.filter = '';
+  }
+});
+
+window.addEventListener('blur', () => {
+  if (isExamActive()) triggerViolation('Window focus lost — possible tab switch!');
+});
+
+function isExamActive() {
+  return document.getElementById('exam-screen').classList.contains('active');
+}
+
+// ============================================================
+// SIREN
+// ============================================================
+function playSiren() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  function tone(freq, t) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + t);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime + t);
+    osc.start(ctx.currentTime + t);
+    osc.stop(ctx.currentTime + t + 0.3);
+  }
+  for (let i = 0; i < 10; i++) {
+    tone(880, i * 0.3);
+    tone(440, i * 0.3 + 0.15);
+  }
+}
+
+// ============================================================
+// VIOLATION HANDLER
+// ============================================================
+function triggerViolation(msg) {
+  violations++;
+  document.getElementById('violation-msg').textContent = msg;
+  document.getElementById('violation-count-display').textContent =
+    `Violation ${violations} of 3. ${violations >= 3 ? 'FINAL WARNING — exam will be submitted!' : ''}`;
+
+  const ov = document.getElementById('violation-overlay');
+  ov.style.display = 'flex';
+
+  try { playSiren(); } catch(e) {}
+
+  if (violations >= 3) {
+    setTimeout(() => {
+      ov.style.display = 'none';
+      submitExam();
+    }, 5000);
+  }
+}
+
+function dismissViolation() {
+  if (violations < 3) {
+    document.getElementById('violation-overlay').style.display = 'none';
+  }
+}
+
+// ============================================================
+// INACTIVITY TIMER
+// ============================================================
+let inactivitySeconds = 0;
+let inactivityInterval = null;
+
+function resetInactivity() {
+  inactivitySeconds = 0;
+  clearInterval(inactivityInterval);
+  document.getElementById('inactivity-overlay').style.display = 'none';
+  clearInterval(inactivityCountdown);
+  startInactivityTimer();
+}
+
+function startInactivityTimer() {
+  clearInterval(inactivityInterval);
+  inactivitySeconds = 0;
+  inactivityInterval = setInterval(() => {
+    inactivitySeconds++;
+    if (inactivitySeconds >= 60) {
+      clearInterval(inactivityInterval);
+      showInactivityWarning();
+    }
+  }, 1000);
+}
+
+function showInactivityWarning() {
+  if (!isExamActive()) return;
+  document.getElementById('inactivity-overlay').style.display = 'flex';
+  let cnt = 30;
+  document.getElementById('inactivity-count').textContent = cnt;
+  inactivityCountdown = setInterval(() => {
+    cnt--;
+    document.getElementById('inactivity-count').textContent = cnt;
+    if (cnt <= 0) {
+      clearInterval(inactivityCountdown);
+      submitExam();
+    }
+  }, 1000);
+}
+
+['mousemove','keydown','click','touchstart'].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if (isExamActive()) { inactivitySeconds = 0; }
+  });
+});
+
+// ============================================================
+// PASSWORD GATE
+// ============================================================
+function checkPassword() {
+  const val = document.getElementById('pw-input').value;
+  if (val === ADMIN_PASS) {
+    document.getElementById('password-gate').style.display = 'none';
+    checkLocked();
+  } else {
+    document.getElementById('pw-error').style.display = 'block';
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkPassword();
+});
+
+// ============================================================
+// ATTEMPT TRACKING (localStorage)
+// ============================================================
+function getAttemptKey() {
+  return 'bgec113_attempts_' + btoa((student.id || 'unknown').toLowerCase());
+}
+
+function getAttempts() {
+  try {
+    const raw = localStorage.getItem(getAttemptKey());
+    return raw ? parseInt(raw) : 0;
+  } catch(e) { return 0; }
+}
+
+function incrementAttempts() {
+  try {
+    const cur = getAttempts();
+    localStorage.setItem(getAttemptKey(), cur + 1);
+  } catch(e) {}
+}
+
+function checkLocked() {
+  // Check after student ID is set
+}
+
+function copyToken() {
+  const token = document.getElementById('token-display-val').textContent;
+  navigator.clipboard.writeText(token).then(() => {
+    const btn = document.getElementById('copy-token-btn');
+    btn.textContent = '✅ Copied!';
+    btn.style.background = 'rgba(22,163,74,0.25)';
+    btn.style.borderColor = '#16a34a';
+    btn.style.color = '#4ade80';
+    setTimeout(() => {
+      btn.textContent = '📋 Copy Token';
+      btn.style.background = 'rgba(13,148,136,0.25)';
+      btn.style.borderColor = 'var(--teal)';
+      btn.style.color = 'var(--teal)';
+    }, 2000);
+  }).catch(() => {
+    const el = document.getElementById('token-display-val');
+    const range = document.createRange();
+    range.selectNode(el);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    const btn = document.getElementById('copy-token-btn');
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy Token'; }, 2000);
+  });
+}
+
+// ============================================================
+// TOKEN GENERATION
+// ============================================================
+function generateToken() {
+  const name = document.getElementById('reg-name').value.trim();
+  const id = document.getElementById('reg-id').value.trim();
+  const prog = document.getElementById('reg-programme').value;
+  const errEl = document.getElementById('reg-error');
+
+  if (!name || !id || !prog) {
+    errEl.textContent = '⚠️ Please fill in all fields before proceeding.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  student = { name, id, programme: prog };
+
+  // Check attempts AFTER we know the student
+  if (getAttempts() >= MAX_ATTEMPTS) {
+    showScreen('screen-locked');
+    return;
+  }
+
+  // Generate token from name + id + time seed
+  const seed = name.toUpperCase().replace(/\s+/g,'').slice(0,3) +
+               id.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(-4) +
+               Math.random().toString(36).slice(2,6).toUpperCase();
+  sessionToken = seed;
+
+  document.getElementById('token-display-val').textContent = sessionToken;
+  document.getElementById('student-info-display').innerHTML =
+    `<strong>Name:</strong> ${name}<br>
+     <strong>ID:</strong> ${id}<br>
+     <strong>Programme:</strong> ${prog}<br>
+     <strong>Exam:</strong> BGEC113 — Environmental Management`;
+
+  document.getElementById('watermark-text').textContent = name + ' | ' + id;
+
+  showScreen('screen-token');
+}
+
+function goToTokenVerify() {
+  showScreen('screen-token-verify');
+}
+
+function verifyToken() {
+  const entered = document.getElementById('token-verify-input').value.trim().toUpperCase();
+  const errEl = document.getElementById('token-error');
+  if (entered !== sessionToken) {
+    errEl.textContent = '❌ Invalid token. Please enter the token generated for your session.';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+  startExam();
+}
+
+// ============================================================
+// EXAM LOGIC
+// ============================================================
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam() {
+  // Shuffle questions
+  shuffledQuestions = shuffleArray(QUESTION_BANK).slice(0, 50);
+  // Shuffle options per question (track correct answer)
+  shuffledQuestions = shuffledQuestions.map(q => {
+    const opts = q.opts.map((o, i) => ({ text: o, orig: i }));
+    const shuffled = shuffleArray(opts);
+    const newAns = shuffled.findIndex(o => o.orig === q.ans);
+    return { q: q.q, opts: shuffled.map(o => o.text), ans: newAns };
+  });
+
+  answers = new Array(50).fill(-1);
+  questionTimes = new Array(50).fill(0);
+  questionFlags = new Array(50).fill(false);
+  currentQ = 0;
+  violations = 0;
+  midpointShown = false;
+  timeRemaining = EXAM_DURATION;
+  examStartTime = Date.now();
+
+  showScreen('exam-screen');
+  document.getElementById('exam-header').classList.add('show');
+
+  renderQuestion();
+  startTimer();
+  startInactivityTimer();
+
+  qStartTime = Date.now();
+}
+
+function renderQuestion() {
+  const q = shuffledQuestions[currentQ];
+  document.getElementById('q-num-label').textContent = `Question ${currentQ + 1} of 50`;
+  document.getElementById('q-counter').textContent = `${currentQ + 1} / 50`;
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('progress-bar').style.width = ((currentQ + 1) / 50 * 100) + '%';
+
+  // Flag fast questions
+  const fl = document.getElementById('q-flag-label');
+  if (questionFlags[currentQ]) {
+    fl.textContent = '⚡ Fast Answer';
+    fl.className = 'q-flag flagged';
+  } else {
+    fl.textContent = '';
+    fl.className = 'q-flag';
+  }
+
+  // Render options
+  const letters = ['A','B','C','D'];
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn' + (answers[currentQ] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  // Nav buttons
+  document.getElementById('prev-btn').disabled = currentQ === 0;
+  document.getElementById('next-btn').textContent = currentQ === 49 ? 'Review & Submit' : 'Next →';
+
+  // Answered count
+  const answered = answers.filter(a => a !== -1).length;
+  document.getElementById('answered-count').textContent = `${answered} / 50 answered`;
+
+  qStartTime = Date.now();
+
+  // Midpoint popup
+  if (currentQ === HALFWAY - 1 && !midpointShown) {
+    midpointShown = true;
+    setTimeout(() => {
+      document.getElementById('midpoint-popup').style.display = 'flex';
+    }, 800);
+  }
+}
+
+function selectAnswer(idx) {
+  const elapsed = (Date.now() - qStartTime) / 1000;
+  if (elapsed < 8) questionFlags[currentQ] = true;
+  questionTimes[currentQ] = elapsed;
+  answers[currentQ] = idx;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentQ < 49) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    confirmSubmit();
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+}
+
+function confirmSubmit() {
+  const answered = answers.filter(a => a !== -1).length;
+  const unanswered = 50 - answered;
+  let msg = unanswered > 0
+    ? `You have ${unanswered} unanswered question(s). Are you sure you want to submit?`
+    : 'Are you ready to submit your exam?';
+  if (confirm(msg)) submitExam();
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeRemaining / 60);
+  const s = timeRemaining % 60;
+  const disp = document.getElementById('timer-display');
+  disp.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  disp.className = 'timer-display' +
+    (timeRemaining <= 300 ? ' danger' : timeRemaining <= 600 ? ' warn' : '');
+}
+
+// ============================================================
+// SUBMIT & RESULTS
+// ============================================================
+function submitExam() {
+  clearInterval(timerInterval);
+  clearInterval(inactivityInterval);
+  clearInterval(inactivityCountdown);
+  document.getElementById('exam-header').classList.remove('show');
+  document.getElementById('violation-overlay').style.display = 'none';
+  document.getElementById('inactivity-overlay').style.display = 'none';
+
+  incrementAttempts();
+
+  timeUsed = EXAM_DURATION - timeRemaining;
+
+  let score = 0;
+  shuffledQuestions.forEach((q, i) => {
+    if (answers[i] === q.ans) score++;
+  });
+
+  const pct = (score / 50 * 100).toFixed(1);
+  const grade = pct >= 80 ? 'A' : pct >= 70 ? 'B' : pct >= 60 ? 'C' : pct >= 50 ? 'D' : 'F';
+  const mins = Math.floor(timeUsed / 60);
+  const secs = timeUsed % 60;
+  const timeStr = `${mins}m ${secs}s`;
+
+  // Store for Gmail
+  window._examResult = { score, pct, grade, timeStr };
+
+  // Grade badge
+  const badge = document.getElementById('grade-badge');
+  badge.className = `grade-badge grade-${grade}`;
+  badge.innerHTML = `${grade}<div class="grade-score">${score}/50</div>`;
+
+  document.getElementById('result-name').textContent = student.name;
+  document.getElementById('result-meta').textContent = `${student.id} · ${student.programme}`;
+  document.getElementById('res-score').textContent = `${score}/50`;
+  document.getElementById('res-percent').textContent = `${pct}%`;
+  document.getElementById('res-time').textContent = timeStr;
+
+  // Motivational quotes
+  const quotes = {
+    A: `"Excellence is not a destination but a continuous journey. Your mastery of Environmental Economics today reflects the dedication of a true scholar. The Adinkra symbol 'Nyame Nwu Na Mawu' reminds us — if God does not die, neither shall we fail in pursuit of knowledge." — HangOut Publications`,
+    B: `"You have demonstrated commendable understanding. Like the 'Dwennimmen' — the ram's horns that symbolize humility and strength — let this result energize your next pursuit. Review your weak areas and come back stronger. Knowledge is the greatest wealth!" — HangOut Publications`,
+    C: `"Every great scholar faces challenges before achieving mastery. 'Sankofa' — go back and retrieve what you left behind. Review the material, identify your gaps, and approach the next assessment with renewed conviction. You are capable of more!" — HangOut Publications`,
+    D: `"The journey of a thousand miles begins with one step. Do not be discouraged — instead, be strategic. Revisit the lecture slides on CPR management and economic instruments, seek help from your lecturers, and remember: 'Woforo dua pa a, na yepia wo' — when you climb a good tree, you are given a push. HangOut Publications believes in you!" — HangOut Publications`,
+    F: `"Failure is not final — it is the foundation for a greater comeback. 'Nkyinkyim' symbolizes adaptability and creativity. Take time to thoroughly review all lecture materials, form a study group, and reach out for academic support. You can and must do better!" — HangOut Publications`
+  };
+  document.getElementById('quote-box').innerHTML = `<em>${quotes[grade]}</em>`;
+
+  // Answer breakdown
+  const container = document.getElementById('breakdown-container');
+  container.innerHTML = '';
+  shuffledQuestions.forEach((q, i) => {
+    const correct = answers[i] === q.ans;
+    const div = document.createElement('div');
+    div.className = `answer-item ${correct ? 'correct' : 'wrong'}`;
+    const letters = ['A','B','C','D'];
+    div.innerHTML = `<div class="q-num">Q${i+1} ${correct ? '✅' : '❌'} ${questionFlags[i] ? '⚡Fast' : ''}</div>
+      <div><strong>${q.q.slice(0, 90)}${q.q.length > 90 ? '…' : ''}</strong></div>
+      <div style="margin-top:4px;font-size:0.82rem">
+        Your answer: ${answers[i] === -1 ? 'Not answered' : letters[answers[i]] + '. ' + q.opts[answers[i]]}
+        ${!correct ? `<br>Correct: ${letters[q.ans]}. ${q.opts[q.ans]}` : ''}
+      </div>`;
+    container.appendChild(div);
+  });
+
+  showScreen('screen-results');
+}
+
+// ============================================================
+// ACTIONS
+// ============================================================
+function printResults() { window.print(); }
+
+function sendGmail() {
+  const r = window._examResult || {};
+  const wrongQs = [];
+  shuffledQuestions.forEach((q, i) => {
+    if (answers[i] !== q.ans) {
+      const letters = ['A','B','C','D'];
+      wrongQs.push(`Q${i+1}: ${q.q} | Your answer: ${answers[i]===-1?'None':letters[answers[i]]+'. '+q.opts[answers[i]]} | Correct: ${letters[q.ans]}. ${q.opts[q.ans]}`);
+    }
+  });
+
+  const subject = encodeURIComponent(`BGEC113 Exam Result — ${student.name} (${student.id})`);
+  const body = encodeURIComponent(
+    `BGEC113: INTRODUCTION TO ENVIRONMENTAL MANAGEMENT\nWeek 5 — Environmental Economics\nHangOut Publications Examination System\n\n` +
+    `STUDENT DETAILS\nName: ${student.name}\nStudent ID: ${student.id}\nProgramme: ${student.programme}\n\n` +
+    `RESULTS\nScore: ${r.score}/50\nPercentage: ${r.pct}%\nGrade: ${r.grade}\nTime Used: ${r.timeStr}\nViolations: ${violations}\n\n` +
+    `WRONG ANSWERS (${wrongQs.length})\n${wrongQs.join('\n\n')}`
+  );
+
+  window.open(`https://mail.google.com/mail/?view=cm&to=cudjoemensah5@gmail.com&su=${subject}&body=${body}`, '_blank');
+}
+
+// ============================================================
+// SCREEN MANAGEMENT
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = function() {
+  // Password gate shows first
+};
+</script>
+</body>
+</html>
